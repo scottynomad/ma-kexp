@@ -1,0 +1,12 @@
+{
+  "type": "music",
+  "domain": "kexp",
+  "stage": "beta",
+  "name": "KEXP",
+  "description": "KEXP's community-supported live radio stream, podcast repository, and two week streaming archive.",
+  "codeowners": ["@scottynomad"],
+  "provides": ["radio", "podcast"],
+  "requirements": [],
+  "documentation": "https://github.com/scottynomad/ma-kexp#readme",
+  "multi_instance": false
+}

@@ -8,3 +8,4 @@ __pycache__/
 # the data of the server that `scripts/run.sh` starts
 .data/
 .DS_Store
+.Trash*
