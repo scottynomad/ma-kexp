@@ -1,5 +1,7 @@
 # KEXP for Music Assistant
 
+![GitHub all releases](https://shields.io)
+
 Listen to [KEXP 90.3 FM](https://www.kexp.org), Seattle's listener-powered radio station, on your own speakers with [Music Assistant](https://music-assistant.io).
 
 This is my fun project. I love KEXP and I love Music Assistant, and they're great together.
