@@ -412,7 +412,7 @@ class KexpProvider(MusicProvider):
         """
         Get the latest plays, newest first, or None if KEXP can't be reached.
 
-        Every player on the station shares one copy, refreshed every 50 seconds, or sooner when
+        Every player on the station shares one copy, refreshed every 25 seconds, or sooner when
         the stream names a song the copy doesn't have.
 
         :param data: The StreamDetails.data of the stream.

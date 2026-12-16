@@ -93,10 +93,11 @@ progress bar covers the whole show, which you can seek in, rather than the curre
 ## Being nice to KEXP's servers
 
 For the live stream, the provider asks the playlist API for the latest plays when a new ICY
-title arrives (when the DJ logs a song or starts talking), and otherwise once a minute. The
-once-a-minute check catches things that change without a new title, like the DJ adding notes to
-a song. Every player on the station shares the same copy of the plays, which is reused for 50
-seconds. Only a title the copy doesn't have triggers an early request, and never within 5
+title arrives (when the DJ logs a song or starts talking), and otherwise every 30 seconds, as
+often as the playlist on kexp.org checks. The regular check catches songs whose title the stream
+sends late or not at all, and things that change without a new title, like the DJ adding notes
+to a song. Every player on the station shares the same copy of the plays, which is reused for 25
+seconds, so each regular check asks KEXP again. Only a title the copy doesn't have triggers an early request, and never within 5
 seconds of the last one. Each show's details are fetched once and kept for six hours.
 
 Slow-changing things live in Music Assistant's cache, so they survive a restart:
