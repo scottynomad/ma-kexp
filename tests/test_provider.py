@@ -28,6 +28,7 @@ from kexp.constants import (
     NO_ARTWORK_PATH,
     OMNY_PROGRAMS_URL,
     PAST_SHOW_UPDATE_INTERVAL,
+    PLAYS_MAX_AGE,
     PLAYS_URL,
     SHOWS_URL,
     STREAM_DELAY,
@@ -503,17 +504,19 @@ async def test_players_share_requests(provider: KexpProvider) -> None:
     assert [call.args[0] for call in service.await_args_list[2:]] == [PLAYS_URL]
 
 
-async def test_the_playlist_is_asked_for_about_once_a_minute(provider: KexpProvider) -> None:
-    """Without a new stream title, the last playlist is reused for a while."""
+async def test_the_playlist_is_asked_for_every_regular_refresh(provider: KexpProvider) -> None:
+    """Without a new stream title, the last playlist is reused for a while, but not past a refresh."""
+    assert PLAYS_MAX_AGE < STREAM_METADATA_UPDATE_INTERVAL
     service = _service()
     _stub(provider, service)
-    with patch(TIME, return_value=TALIB_ON_AIR + STREAM_DELAY - 2):
+    start = TALIB_ON_AIR + STREAM_DELAY - 2
+    with patch(TIME, return_value=start):
         details = await provider.get_stream_details("kexp", MediaType.RADIO)
-    for later in (2, 30, 49):
-        with patch(TIME, return_value=TALIB_ON_AIR + STREAM_DELAY - 2 + later):
+    for later in (2, PLAYS_MAX_AGE - 1):
+        with patch(TIME, return_value=start + later):
             await provider._update_stream_metadata(details, 0)
     assert _requests(service, PLAYS_URL) == 1
-    with patch(TIME, return_value=TALIB_ON_AIR + STREAM_DELAY - 2 + 50):
+    with patch(TIME, return_value=start + STREAM_METADATA_UPDATE_INTERVAL):
         await provider._update_stream_metadata(details, 0)
     assert _requests(service, PLAYS_URL) == 2
 

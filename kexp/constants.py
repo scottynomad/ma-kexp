@@ -32,12 +32,14 @@ NO_ARTWORK_FILE = Path(__file__).parent / "media" / "no_artwork.jpg"
 STREAM_DELAY = 5
 
 # How often (seconds) to refresh now-playing when nothing else triggers it. New ICY titles
-# already trigger a refresh, so this mostly picks up things like a DJ adding notes to a song.
-STREAM_METADATA_UPDATE_INTERVAL = 60
+# already trigger a refresh, so this picks up songs the stream names late, and things like a DJ
+# adding notes to a song. kexp.org's playlist checks every 30 seconds too.
+STREAM_METADATA_UPDATE_INTERVAL = 30
 
 # How long (seconds) we trust the last playlist answer before asking again. A title the
-# playlist doesn't know yet can trigger an earlier refresh.
-PLAYS_MAX_AGE = 50
+# playlist doesn't know yet can trigger an earlier refresh. Kept below the refresh interval so
+# every regular refresh asks KEXP again, like the playlist on kexp.org does every 30 seconds.
+PLAYS_MAX_AGE = 25
 
 # Never ask for the playlist more than once in this many seconds.
 PLAYS_MIN_INTERVAL = 5
